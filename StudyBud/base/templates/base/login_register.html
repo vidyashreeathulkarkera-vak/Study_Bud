@@ -1,0 +1,15 @@
+{% extends 'main.html' %}
+{% block content %}
+<div>
+  <form method="POST" action="">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <label>Username</label>
+    <input type="text" name="username" placeholder=" enter the username"></input>
+    <label>Password</label> 
+    <input type="password" name="password" placeholder=" enter the password"></input>
+    <input type="Submit" value="Login"></input>
+
+  </form>
+</div>
+{% endblock content %}

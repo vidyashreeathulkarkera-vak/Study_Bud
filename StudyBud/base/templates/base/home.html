@@ -1,12 +1,40 @@
 {% extends 'main.html' %}
 {% block content %}
-<h1>HOME</h1>
-<div>
+<style>
+  .home-container{
+    display:grid;
+    grid-template-columns: 1fr 3fr;
+  }
+</style>
+<div class="home-container">
+  <div>
+    <h3>Browse Topics</h3>
+    <hr/>
+    <div><a href="{% url 'home' %}">All</a>
+    </div>
+    {%for top in topic %}
+    <div>
+      <a href="{%url 'home' %}?q={{top.name}}">{{top.name}}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+ 
+     <div>
+       <h5>
+    {{room_count}} Rooms available
+  </h5><a href="{% url 'create-room' %}">Create Room</a>
+     
   {% for room in rooms %}
   <div>
-    <span>@{{room.host.username}}</span>
+ 
+    <div><a href="{%url 'update-room' room.id%}">Edit Room</a></div>
+    <div><a href="{% url 'delete-room' room.id%}">Delete Room</a></div>   
+     <span>@{{room.host.username}}</span>
     <h5>{{ room.id }} -- <a href="{% url 'room' room.id %}">{{room.name}}</a></h5>
-  </div>
+    <small>{{room.topic.name}}</small>
+  </div></div>
+  <hr/>
   {% endfor %}
 </div>
 {% endblock content %}
